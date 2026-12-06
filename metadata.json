@@ -1,0 +1,6 @@
+{
+  "name": "Vitalis Blood Network",
+  "description": "Real-time blood bank inventory, donor availability registry, emergency alert broadcast, and verified donation certificate portal.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

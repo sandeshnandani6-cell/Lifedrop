@@ -1,0 +1,1290 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile with role preference and contact PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "role": {
+          "type": "string",
+          "enum": ["patient", "donor", "hospital"]
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "phone", "role", "city", "pincode", "createdAt", "updatedAt"]
+    },
+    "DonorProfile": {
+      "title": "DonorProfile",
+      "description": "Public directory listing for a self-registered blood donor without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "healthEligible": {
+          "type": "boolean"
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "lastDonationDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "totalDonations": {
+          "type": "integer"
+        },
+        "age": {
+          "type": "integer"
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 750000
+        },
+        "whatsappConsent": {
+          "type": "boolean"
+        },
+        "locationConsent": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "bloodGroup", "city", "pincode", "lat", "lng", "healthEligible", "isAvailable", "lastDonationDate", "totalDonations", "createdAt", "updatedAt"]
+    },
+    "DonorPrivateContact": {
+      "title": "DonorPrivateContact",
+      "description": "Isolated PII contact information for a registered donor.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24
+        },
+        "whatsappPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "phone", "email", "updatedAt"]
+    },
+    "DonorRecord": {
+      "title": "DonorRecord",
+      "description": "Coordinator-added or community blood donor entry with location, age, blood group, and cooldown date (no PII).",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "age": {
+          "type": "integer"
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "area": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "lastDonationDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "healthEligible": {
+          "type": "boolean"
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 750000
+        },
+        "whatsappConsent": {
+          "type": "boolean"
+        },
+        "locationConsent": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "donorName", "age", "bloodGroup", "city", "area", "pincode", "lat", "lng", "lastDonationDate", "healthEligible", "isAvailable", "notes", "createdAt", "updatedAt"]
+    },
+    "EntryPrivateContact": {
+      "title": "EntryPrivateContact",
+      "description": "Isolated PII contact details (phone/attendant) for a donor record or recipient record.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24
+        },
+        "whatsappPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "contactName", "phone", "updatedAt"]
+    },
+    "RecipientRecord": {
+      "title": "RecipientRecord",
+      "description": "Registered blood recipient request with required blood group, units, hospital, and location (no PII).",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "age": {
+          "type": "integer"
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "unitsRequired": {
+          "type": "integer"
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "area": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["critical", "urgent", "scheduled"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "matched", "fulfilled"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 750000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "recipientName", "age", "bloodGroup", "unitsRequired", "hospitalName", "city", "area", "pincode", "lat", "lng", "urgency", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "BloodBank": {
+      "title": "BloodBank",
+      "description": "Registered hospital or licensed blood bank with live unit counts per blood group.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "licenseNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "address": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "contactPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "inventory": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "name", "licenseNumber", "city", "pincode", "address", "contactPhone", "lat", "lng", "isActive", "inventory", "createdAt", "updatedAt"]
+    },
+    "EmergencyAlert": {
+      "title": "EmergencyAlert",
+      "description": "Urgent blood requirement broadcast sent to nearby eligible donors.",
+      "type": "object",
+      "properties": {
+        "creatorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorRole": {
+          "type": "string",
+          "enum": ["patient", "hospital"]
+        },
+        "requesterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "unitsNeeded": {
+          "type": "integer"
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["critical", "urgent"]
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "radiusKm": {
+          "type": "integer"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "fulfilled", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "matchedDonorCount": {
+          "type": "integer"
+        },
+        "contactPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "trackingStage": {
+          "type": "string",
+          "enum": ["request_sent", "donor_notified", "donor_accepted", "donor_on_the_way", "donor_reached_hospital", "request_completed", "cancelled"]
+        },
+        "searchRadiusUsedKm": {
+          "type": "integer"
+        },
+        "notifiedDonorCount": {
+          "type": "integer"
+        },
+        "hospitalAddress": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["creatorUid", "creatorRole", "requesterName", "hospitalName", "bloodGroup", "unitsNeeded", "urgency", "city", "pincode", "radiusKm", "lat", "lng", "status", "notes", "matchedDonorCount", "createdAt", "updatedAt"]
+    },
+    "AlertResponse": {
+      "title": "AlertResponse",
+      "description": "Donor notification, confirmation, and consent-gated live GPS tracking state for an emergency alert.",
+      "type": "object",
+      "properties": {
+        "alertId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "alertCreatorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "contactPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "etaMinutes": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["notified", "pledged", "accepted", "on_the_way", "reached_hospital", "arrived", "rejected", "withdrawn"]
+        },
+        "locationSharingConsented": {
+          "type": "boolean"
+        },
+        "whatsappConsent": {
+          "type": "boolean"
+        },
+        "liveLat": {
+          "type": "number"
+        },
+        "liveLng": {
+          "type": "number"
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "trackingUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notificationChannel": {
+          "type": "string",
+          "enum": ["whatsapp_business", "in_app", "web"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["alertId", "alertCreatorUid", "donorUid", "donorName", "bloodGroup", "contactPhone", "etaMinutes", "status", "createdAt", "updatedAt"]
+    },
+    "DonationRecord": {
+      "title": "DonationRecord",
+      "description": "Verified or pending blood donation record used for 2-year cooldown tracking and digital certificates.",
+      "type": "object",
+      "properties": {
+        "donorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "hospitalBankId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalOwnerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "units": {
+          "type": "integer"
+        },
+        "donationDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "verified", "rejected"]
+        },
+        "certificateId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["donorUid", "donorName", "bloodGroup", "hospitalBankId", "hospitalOwnerUid", "hospitalName", "units", "donationDate", "status", "certificateId", "createdAt", "updatedAt"]
+    },
+    "BloodTransaction": {
+      "title": "BloodTransaction",
+      "description": "Immutable hospital ledger entry recording blood taken from a donor or blood issued to an emergency patient.",
+      "type": "object",
+      "properties": {
+        "hospitalBankId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalOwnerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "txType": {
+          "type": "string",
+          "enum": ["take_blood", "give_emergency"]
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "units": {
+          "type": "integer"
+        },
+        "personName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "referenceId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["hospitalBankId", "hospitalOwnerUid", "hospitalName", "txType", "bloodGroup", "units", "personName", "referenceId", "notes", "createdAt"]
+    },
+    "BloodCamp": {
+      "title": "BloodCamp",
+      "description": "Upcoming or ongoing blood donation camp organized by a doctor or hospital.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "campTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "organizerType": {
+          "type": "string",
+          "enum": ["doctor", "hospital"]
+        },
+        "doctorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "campDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "targetUnits": {
+          "type": "integer"
+        },
+        "bloodGroupsNeeded": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "helplinePhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "ongoing", "completed", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "campTitle", "organizerType", "doctorName", "hospitalName", "campDate", "startTime", "endTime", "city", "venue", "pincode", "lat", "lng", "targetUnits", "bloodGroupsNeeded", "helplinePhone", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "CampRegistration": {
+      "title": "CampRegistration",
+      "description": "Donor slot booking for an upcoming blood donation camp.",
+      "type": "object",
+      "properties": {
+        "campId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "campOwnerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "preferredSlot": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["registered", "checked_in", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["campId", "campOwnerUid", "donorUid", "donorName", "bloodGroup", "preferredSlot", "status", "createdAt", "updatedAt"]
+    },
+    "CampPost": {
+      "title": "CampPost",
+      "description": "Instagram-style blood donation camp photo, video, or doctor/community vlog post.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["doctor", "hospital", "donor"]
+        },
+        "campId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "campTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["photo", "video", "vlog"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 750000
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "tags": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "authorName", "authorRole", "campId", "campTitle", "hospitalName", "city", "mediaType", "mediaUrl", "caption", "tags", "createdAt", "updatedAt"]
+    },
+    "CampPostLike": {
+      "title": "CampPostLike",
+      "description": "User heart/like reaction on a blood donation camp post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["postId", "userUid", "createdAt"]
+    },
+    "CampPostComment": {
+      "title": "CampPostComment",
+      "description": "Community comment on a blood donation camp photo, video, or vlog post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["doctor", "hospital", "donor", "patient"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["postId", "authorUid", "authorName", "authorRole", "text", "createdAt"]
+    },
+    "WhatsAppAlertLog": {
+      "title": "WhatsAppAlertLog",
+      "description": "Audit log of consent-gated WhatsApp emergency alerts dispatched with hospital Google Maps location.",
+      "type": "object",
+      "properties": {
+        "alertId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "alertCreatorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "hospitalAddress": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "emergencyPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "searchRadiusKm": {
+          "type": "integer"
+        },
+        "deliveryMode": {
+          "type": "string",
+          "enum": ["whatsapp_business_cloud_api", "consent_fallback"]
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["sent", "queued_fallback", "skipped_no_consent", "failed"]
+        },
+        "consentGranted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["alertId", "alertCreatorUid", "donorUid", "donorName", "bloodGroup", "hospitalName", "hospitalAddress", "googleMapsUrl", "emergencyPhone", "searchRadiusKm", "deliveryMode", "deliveryStatus", "consentGranted", "createdAt"]
+    },
+    "HospitalDirectoryRecord": {
+      "title": "HospitalDirectoryRecord",
+      "description": "Centralized Bengaluru hospital database entry supporting registered and non-registered categories and admin verification.",
+      "type": "object",
+      "properties": {
+        "hospitalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "hospitalType": {
+          "type": "string",
+          "enum": ["government", "private"]
+        },
+        "fullAddress": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "area": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "contactNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24
+        },
+        "emailAddress": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "hasBloodBank": {
+          "type": "boolean"
+        },
+        "bloodBankDetails": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "availableBloodGroups": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "emergencyContactNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "registrationStatus": {
+          "type": "string",
+          "enum": ["registered", "not_registered"]
+        },
+        "registrationDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["verified", "pending", "unverified"]
+        },
+        "invitedAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "inviteCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["hospitalId", "ownerUid", "hospitalName", "hospitalType", "fullAddress", "area", "city", "pincode", "lat", "lng", "googleMapsUrl", "contactNumber", "emailAddress", "hasBloodBank", "bloodBankDetails", "availableBloodGroups", "emergencyContactNumber", "registrationStatus", "registrationDate", "verificationStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account profiles storing role preference and contact PII."
+    },
+    "/donors/{donorId}": {
+      "schema": { "$ref": "#/entities/DonorProfile" },
+      "description": "Public directory of self-registered blood donors with blood group, cooldown date, and availability."
+    },
+    "/donors/{donorId}/private/contact": {
+      "schema": { "$ref": "#/entities/DonorPrivateContact" },
+      "description": "Isolated PII sub-document for self-registered donor contact phone and email."
+    },
+    "/donorRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/DonorRecord" },
+      "description": "Blood donor registry entries added by users/coordinators with location and blood group (no PII)."
+    },
+    "/donorRecords/{recordId}/private/contact": {
+      "schema": { "$ref": "#/entities/EntryPrivateContact" },
+      "description": "Isolated PII contact sub-document for blood donor registry entries."
+    },
+    "/recipients/{recipientId}": {
+      "schema": { "$ref": "#/entities/RecipientRecord" },
+      "description": "Blood recipient entries with required blood group, units, hospital, and location (no PII)."
+    },
+    "/recipients/{recipientId}/private/contact": {
+      "schema": { "$ref": "#/entities/EntryPrivateContact" },
+      "description": "Isolated PII contact sub-document for blood recipient entries."
+    },
+    "/bloodBanks/{bankId}": {
+      "schema": { "$ref": "#/entities/BloodBank" },
+      "description": "Registered hospitals and blood banks with real-time blood group unit counts."
+    },
+    "/emergencyAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/EmergencyAlert" },
+      "description": "Active and archived urgent blood requirement broadcasts."
+    },
+    "/emergencyAlerts/{alertId}/responses/{donorId}": {
+      "schema": { "$ref": "#/entities/AlertResponse" },
+      "description": "Donor pledges responding to an emergency alert."
+    },
+    "/donations/{donationId}": {
+      "schema": { "$ref": "#/entities/DonationRecord" },
+      "description": "Donation history and hospital-verified appreciation certificates."
+    },
+    "/bloodTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/BloodTransaction" },
+      "description": "Hospital ledger tracking blood intake from donors and emergency patient blood dispatches."
+    },
+    "/bloodCamps/{campId}": {
+      "schema": { "$ref": "#/entities/BloodCamp" },
+      "description": "Upcoming and ongoing blood donation camps organized by doctors and hospitals."
+    },
+    "/bloodCamps/{campId}/registrations/{donorUid}": {
+      "schema": { "$ref": "#/entities/CampRegistration" },
+      "description": "Donor slot RSVPs for upcoming blood donation camps."
+    },
+    "/campPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CampPost" },
+      "description": "Instagram-style blood donation camp photo, video, and vlog posts."
+    },
+    "/campPostLikes/{likeId}": {
+      "schema": { "$ref": "#/entities/CampPostLike" },
+      "description": "User likes on blood donation camp media posts."
+    },
+    "/campPostComments/{commentId}": {
+      "schema": { "$ref": "#/entities/CampPostComment" },
+      "description": "Comments on blood donation camp media posts."
+    },
+    "/emergencyAlerts/{alertId}/whatsappLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WhatsAppAlertLog" },
+      "description": "Audit records of WhatsApp emergency alerts sent with hospital Google Maps locations."
+    },
+    "/hospitalDirectory/{hospitalId}": {
+      "schema": { "$ref": "#/entities/HospitalDirectoryRecord" },
+      "description": "Centralized Bengaluru hospital database with registration and verification status."
+    }
+  }
+}
